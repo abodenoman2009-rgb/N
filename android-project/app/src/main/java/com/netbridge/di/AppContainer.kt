@@ -12,7 +12,9 @@ import com.netbridge.network.CapabilityInspector
 import com.netbridge.network.DeviceDiscoveryService
 import com.netbridge.network.HotspotController
 import com.netbridge.network.NetworkMonitorService
+import com.netbridge.network.NetworkSourceManager
 import com.netbridge.network.SpeedMonitor
+import com.netbridge.network.TetheringCapabilityChecker
 import com.netbridge.service.PermissionManager
 
 /**
@@ -25,9 +27,12 @@ class AppContainer(context: Context) {
     val preferencesRepository: PreferencesRepository = PreferencesDataStore(appContext)
     val permissionManager: PermissionManager = PermissionManager(appContext)
     val capabilityInspector: CapabilityInspector = CapabilityInspector(appContext)
+    val tetheringCapabilityChecker: TetheringCapabilityChecker =
+        TetheringCapabilityChecker(appContext, permissionManager)
 
     val speedMonitor: SpeedMonitor = SpeedMonitor()
     val networkMonitorService: NetworkMonitorService = NetworkMonitorService(appContext)
+    val networkSourceManager: NetworkSourceManager = NetworkSourceManager(appContext)
     val deviceDiscoveryService: DeviceDiscoveryService = DeviceDiscoveryService(appContext)
     val hotspotController: HotspotController = HotspotController(appContext, permissionManager)
 

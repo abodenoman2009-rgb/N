@@ -19,8 +19,16 @@ import { CodeExplorerView } from './components/CodeExplorerView';
 import { OverviewView } from './components/OverviewView';
 import { PermissionsView } from './components/PermissionsView';
 import { UI_COPY, type Lang } from './data/i18n';
-import { ANDROID_PROJECT_FILES } from './data/projectBundle';
-import { analyzeProjectFiles, type ProjectLayer } from './utils/projectMetrics';
+import {
+  ALL_PROJECT_FILES,
+  ANDROID_PROJECT_FILES,
+  IOS_PROJECT_FILES,
+} from './data/projectBundle';
+import {
+  analyzeProjectFiles,
+  type PlatformId,
+  type ProjectLayer,
+} from './utils/projectMetrics';
 
 type SectionId = 'overview' | 'code' | 'permissions' | 'preview' | 'build';
 
@@ -50,12 +58,13 @@ export default function App() {
     }
   });
 
+  const [codePlatform, setCodePlatform] = useState<PlatformId | 'all'>('all');
   const [codeLayer, setCodeLayer] = useState<ProjectLayer>('all');
   const [selectedFilePath, setSelectedFilePath] = useState<string>(
-    'app/src/main/java/com/netbridge/network/HotspotController.kt'
+    'android:app/src/main/java/com/netbridge/network/NetworkSourceManager.kt'
   );
 
-  const metrics = useMemo(() => analyzeProjectFiles(ANDROID_PROJECT_FILES), []);
+  const metrics = useMemo(() => analyzeProjectFiles(ALL_PROJECT_FILES), []);
   const t = UI_COPY[lang];
 
   useEffect(() => {
@@ -82,17 +91,23 @@ export default function App() {
     setIsDownloading(true);
     try {
       const zip = new JSZip();
-      const root = zip.folder('NetBridge-Android-Studio');
-      if (root) {
+      const androidFolder = zip.folder('NetBridge/android-project');
+      const iosFolder = zip.folder('NetBridge/ios-project');
+      if (androidFolder) {
         for (const file of ANDROID_PROJECT_FILES) {
-          root.file(file.path, file.content);
+          androidFolder.file(file.path, file.content);
+        }
+      }
+      if (iosFolder) {
+        for (const file of IOS_PROJECT_FILES) {
+          iosFolder.file(file.path, file.content);
         }
       }
       const blob = await zip.generateAsync({ type: 'blob' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'NetBridge-Android-Studio.zip';
+      link.download = 'NetBridge-Android-and-iOS.zip';
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -117,7 +132,12 @@ export default function App() {
     setMobileMenuOpen(false);
   };
 
-  const handleNavigateCode = (layer: ProjectLayer = 'all', filePath?: string) => {
+  const handleNavigateCode = (
+    layer: ProjectLayer = 'all',
+    filePath?: string,
+    platform: PlatformId | 'all' = 'all'
+  ) => {
+    setCodePlatform(platform);
     setCodeLayer(layer);
     if (filePath) setSelectedFilePath(filePath);
     navigateTo('code');
@@ -157,7 +177,9 @@ export default function App() {
           </nav>
 
           <div className="border-t border-slate-200 px-5 py-4 text-xs leading-relaxed text-slate-500 dark:border-slate-800 dark:text-slate-400">
-            {t.sidebarNote}
+            {lang === 'ar'
+              ? 'Android Studio (Kotlin) · Xcode (SwiftUI iOS 17+)'
+              : 'Android Studio (Kotlin) · Xcode (SwiftUI iOS 17+)'}
           </div>
         </aside>
 
@@ -207,7 +229,7 @@ export default function App() {
           </div>
         )}
 
-        {/* Right Main Column */}
+        {/* Main Column */}
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white/95 px-4 backdrop-blur sm:px-6 lg:px-8 dark:border-slate-800 dark:bg-slate-900/95">
             <div className="flex min-w-0 items-center gap-3">
@@ -254,7 +276,11 @@ export default function App() {
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">
-                  {isDownloading ? t.downloading : t.downloadZip}
+                  {isDownloading
+                    ? t.downloading
+                    : lang === 'ar'
+                      ? 'تنزيل Android + iOS'
+                      : 'Download Android + iOS'}
                 </span>
               </button>
             </div>
@@ -272,9 +298,11 @@ export default function App() {
             {activeSection === 'code' && (
               <CodeExplorerView
                 lang={lang}
-                files={ANDROID_PROJECT_FILES}
+                files={ALL_PROJECT_FILES}
+                selectedPlatform={codePlatform}
                 selectedLayer={codeLayer}
                 selectedPath={selectedFilePath}
+                onSelectPlatform={setCodePlatform}
                 onSelectLayer={setCodeLayer}
                 onSelectPath={setSelectedFilePath}
               />

@@ -1,0 +1,42 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "app_name": {
+      "localizations": {
+        "ar": { "stringUnit": { "state": "translated", "value": "NetBridge" } },
+        "en": { "stringUnit": { "state": "translated", "value": "NetBridge" } }
+      }
+    },
+    "tab_dashboard": {
+      "localizations": {
+        "ar": { "stringUnit": { "state": "translated", "value": "الرئيسية" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Dashboard" } }
+      }
+    },
+    "tab_sources": {
+      "localizations": {
+        "ar": { "stringUnit": { "state": "translated", "value": "المصادر" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Sources" } }
+      }
+    },
+    "tab_devices": {
+      "localizations": {
+        "ar": { "stringUnit": { "state": "translated", "value": "الأجهزة" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Devices" } }
+      }
+    },
+    "tab_stats": {
+      "localizations": {
+        "ar": { "stringUnit": { "state": "translated", "value": "الإحصائيات" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Stats" } }
+      }
+    },
+    "tab_settings": {
+      "localizations": {
+        "ar": { "stringUnit": { "state": "translated", "value": "الإعدادات" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Settings" } }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -7,9 +7,12 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.Devices
+import androidx.compose.material.icons.outlined.Router
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.WifiTethering
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -36,6 +39,8 @@ import com.netbridge.domain.model.AppLanguage
 import com.netbridge.ui.screens.DashboardScreen
 import com.netbridge.ui.screens.DevicesScreen
 import com.netbridge.ui.screens.NetworkSettingsScreen
+import com.netbridge.ui.screens.NetworkSourceScreen
+import com.netbridge.ui.screens.StatisticsScreen
 import com.netbridge.ui.theme.NetBridgeTheme
 
 class MainActivity : ComponentActivity() {
@@ -69,7 +74,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        viewModel.refreshPermissions()
+        viewModel.refreshEnvironment()
     }
 }
 
@@ -110,13 +115,25 @@ private fun NetBridgeScaffold(
                 NavigationBarItem(
                     selected = selectedTab == 2,
                     onClick = { selectedTab = 2 },
+                    icon = { Icon(Icons.Outlined.Router, contentDescription = null) },
+                    label = { Text("Network") }
+                )
+                NavigationBarItem(
+                    selected = selectedTab == 3,
+                    onClick = { selectedTab = 3 },
+                    icon = { Icon(Icons.Outlined.BarChart, contentDescription = null) },
+                    label = { Text("Stats") }
+                )
+                NavigationBarItem(
+                    selected = selectedTab == 4,
+                    onClick = { selectedTab = 4 },
                     icon = { Icon(Icons.Outlined.Settings, contentDescription = null) },
                     label = { Text(stringResource(R.string.nav_settings)) }
                 )
             }
         }
     ) { padding ->
-        androidx.compose.foundation.layout.Box(modifier = Modifier.padding(padding)) {
+        Box(modifier = Modifier.padding(padding)) {
             when (selectedTab) {
                 0 -> DashboardScreen(
                     state = state,
@@ -131,6 +148,15 @@ private fun NetBridgeScaffold(
                     state = state,
                     onRefresh = viewModel::refreshDevices
                 )
+                2 -> NetworkSourceScreen(
+                    sources = state.sources,
+                    selectedSource = state.selectedSource,
+                    compatibility = state.compatibilitySummary,
+                    onSelectSource = viewModel::selectSource,
+                    onRefresh = viewModel::refreshSources,
+                    onOpenSystemSettings = { viewModel.openSystemTetherSettings() }
+                )
+                3 -> StatisticsScreen(state = state)
                 else -> NetworkSettingsScreen(
                     state = state,
                     onSelectTheme = viewModel::setThemeMode,

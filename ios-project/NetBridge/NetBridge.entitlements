@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!--
+        NOTE: Do NOT enable com.apple.developer.networking.wifi-info unless your Apple
+        Developer Program team has requested and received approval for the Access Wi-Fi
+        Information entitlement. NetBridge compiles and runs safely without it and gracefully
+        reports when iOS hides the current SSID.
+    -->
+</dict>
+</plist>

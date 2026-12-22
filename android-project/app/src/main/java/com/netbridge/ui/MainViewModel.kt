@@ -16,6 +16,9 @@ import com.netbridge.domain.model.TrafficSnapshot
 import com.netbridge.domain.model.UpstreamConnectionState
 import com.netbridge.domain.model.UserPreferences
 import com.netbridge.domain.validation.NetworkConfigValidator
+import com.netbridge.network.DeviceCompatibilitySummary
+import com.netbridge.network.InternetSourceType
+import com.netbridge.network.SourceStatus
 import com.netbridge.service.HotspotForegroundService
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,7 +41,10 @@ data class MainUiState(
     val preferences: UserPreferences = UserPreferences(),
     val missingPermissions: List<String> = emptyList(),
     val uptimeSeconds: Long = 0L,
-    val ssidValidationError: NetworkConfigValidator.ValidationReason? = null
+    val ssidValidationError: NetworkConfigValidator.ValidationReason? = null,
+    val sources: List<SourceStatus> = emptyList(),
+    val selectedSource: InternetSourceType = InternetSourceType.MOBILE_DATA,
+    val compatibilitySummary: DeviceCompatibilitySummary? = null
 )
 
 class MainViewModel(
@@ -48,6 +54,7 @@ class MainViewModel(
 
     private val _missingPermissions = MutableStateFlow(container.permissionManager.missingPermissions())
     private val _capabilities = MutableStateFlow(container.capabilityInspector.inspect())
+    private val _compatibilitySummary = MutableStateFlow(container.tetheringCapabilityChecker.check())
     private val _uptimeSeconds = MutableStateFlow(0L)
     private val _ssidError = MutableStateFlow<NetworkConfigValidator.ValidationReason?>(null)
 
@@ -71,13 +78,21 @@ class MainViewModel(
         AuxTuple(history, sessions, note, prefs, missing)
     }
 
+    private val sourceState = combine(
+        container.networkSourceManager.sources,
+        container.networkSourceManager.selectedSource,
+        _compatibilitySummary
+    ) { sources, selected, compat ->
+        SourceTuple(sources, selected, compat)
+    }
+
     val uiState: StateFlow<MainUiState> = combine(
         baseState,
         auxState,
+        sourceState,
         _capabilities,
-        _uptimeSeconds,
-        _ssidError
-    ) { base, aux, caps, uptime, ssidErr ->
+        _uptimeSeconds
+    ) { base, aux, source, caps, uptime ->
         MainUiState(
             hotspotState = base.hotspot,
             traffic = base.traffic,
@@ -91,14 +106,20 @@ class MainViewModel(
             preferences = aux.prefs,
             missingPermissions = aux.missing,
             uptimeSeconds = uptime,
-            ssidValidationError = ssidErr
+            ssidValidationError = _ssidError.value,
+            sources = source.sources,
+            selectedSource = source.selected,
+            compatibilitySummary = source.compat
         )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = MainUiState(
             capabilities = _capabilities.value,
-            missingPermissions = _missingPermissions.value
+            missingPermissions = _missingPermissions.value,
+            sources = container.networkSourceManager.sources.value,
+            selectedSource = container.networkSourceManager.selectedSource.value,
+            compatibilitySummary = _compatibilitySummary.value
         )
     )
 
@@ -143,10 +164,21 @@ class MainViewModel(
     fun refreshPermissions() {
         _missingPermissions.value = container.permissionManager.missingPermissions()
         _capabilities.value = container.capabilityInspector.inspect()
+        _compatibilitySummary.value = container.tetheringCapabilityChecker.check()
+    }
+
+    fun selectSource(source: InternetSourceType) {
+        container.networkSourceManager.selectSource(source)
+    }
+
+    fun refreshSources() {
+        container.networkSourceManager.refresh()
+        _compatibilitySummary.value = container.tetheringCapabilityChecker.check()
     }
 
     fun refreshEnvironment() {
         refreshPermissions()
+        refreshSources()
         refreshDevices()
     }
 
@@ -199,6 +231,12 @@ class MainViewModel(
         val note: String?,
         val prefs: UserPreferences,
         val missing: List<String>
+    )
+
+    private data class SourceTuple(
+        val sources: List<SourceStatus>,
+        val selected: InternetSourceType,
+        val compat: DeviceCompatibilitySummary
     )
 
     class Factory(
