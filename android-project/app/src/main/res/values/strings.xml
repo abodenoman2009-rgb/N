@@ -1,0 +1,90 @@
+<resources>
+    <string name="app_name">NetBridge</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_devices">Devices</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Dashboard -->
+    <string name="status_idle">Idle</string>
+    <string name="status_starting">Starting Hotspot…</string>
+    <string name="status_active_local">Local Hotspot Active</string>
+    <string name="status_active_system">System Hotspot Detected</string>
+    <string name="status_stopping">Stopping…</string>
+    <string name="status_error">Hotspot Error</string>
+
+    <string name="action_start_hotspot">Start Local Hotspot</string>
+    <string name="action_stop_hotspot">Stop Hotspot</string>
+    <string name="action_open_tether_settings">Open System Hotspot Settings</string>
+    <string name="action_grant_permissions">Grant Permissions</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_show_password">Show password</string>
+    <string name="action_hide_password">Hide password</string>
+
+    <string name="label_ssid">Network Name (SSID)</string>
+    <string name="label_password">Password</string>
+    <string name="label_connected_devices">Connected Devices</string>
+    <string name="label_download_speed">Download Speed</string>
+    <string name="label_upload_speed">Upload Speed</string>
+    <string name="label_total_downloaded">Total Downloaded</string>
+    <string name="label_total_uploaded">Total Uploaded</string>
+    <string name="label_uptime">Uptime</string>
+    <string name="label_upstream_status">Upstream Internet</string>
+    <string name="label_not_available">Unavailable</string>
+    <string name="label_not_measured">Not measurable</string>
+    <string name="label_wifi_only_note">LocalOnlyHotspot shares a local LAN between devices without routing cellular data. For full cellular internet tethering on non-system apps, use Open System Hotspot Settings.</string>
+
+    <!-- Upstream states -->
+    <string name="upstream_validated">Online (Validated)</string>
+    <string name="upstream_cellular">Cellular Data Connected</string>
+    <string name="upstream_wifi">Wi-Fi Connected</string>
+    <string name="upstream_offline">No Internet Connection</string>
+    <string name="upstream_recovering">Reconnecting…</string>
+
+    <!-- Devices Screen -->
+    <string name="devices_title">Connected Devices</string>
+    <string name="devices_history_title">Session History (Room)</string>
+    <string name="devices_empty_title">No Clients Discovered</string>
+    <string name="devices_empty_body">Android 10+ (API 29+) restricts /proc/net/arp access for non-system apps via SELinux. Devices are listed only when exposed by official TetheringEventCallback or readable kernel interfaces—never fabricated.</string>
+    <string name="devices_access_control_note">Disconnecting or blocking individual clients requires system signature permission (TETHER_PRIVILEGED) or root iptables control.</string>
+    <string name="device_ip">IP Address</string>
+    <string name="device_mac">MAC Address</string>
+    <string name="device_duration">Duration</string>
+    <string name="device_usage">Data Usage</string>
+    <string name="device_status_active">Connected</string>
+    <string name="device_status_seen">Previously Seen</string>
+
+    <!-- Settings & Compatibility -->
+    <string name="settings_title">Network &amp; App Settings</string>
+    <string name="settings_mode_title">Hotspot Mode</string>
+    <string name="settings_mode_local">LocalOnlyHotspot (Official Public SDK, API 26+)</string>
+    <string name="settings_mode_system">System Tethering Settings Handoff (Full Internet Sharing)</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme_system">System Default</string>
+    <string name="settings_theme_light">Light Theme</string>
+    <string name="settings_theme_dark">Dark Theme</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_lang_en">English</string>
+    <string name="settings_lang_ar">العربية (Arabic)</string>
+    <string name="settings_auto_recovery">Auto-monitor upstream recovery</string>
+    <string name="settings_permissions_title">Permissions &amp; API Compatibility</string>
+    <string name="settings_device_sdk">Android SDK Level</string>
+
+    <!-- Foreground Service Notification -->
+    <string name="notif_channel_name">NetBridge Hotspot Monitor</string>
+    <string name="notif_channel_desc">Displays active Wi-Fi hotspot state and real TrafficStats usage.</string>
+    <string name="notif_title_active">NetBridge Hotspot Active</string>
+    <string name="notif_body_format">SSID: %1$s · %2$s down / %3$s up</string>
+
+    <!-- Validation & Errors -->
+    <string name="err_ssid_empty">SSID cannot be empty.</string>
+    <string name="err_ssid_too_long">SSID must be at most 32 UTF-8 bytes (IEEE 802.11).</string>
+    <string name="err_pass_length">WPA2 passphrase must be 8 to 63 ASCII characters.</string>
+    <string name="err_location_required">Location or Nearby Wi-Fi Devices permission is required by Android to start a hotspot.</string>
+    <string name="err_api_too_low">LocalOnlyHotspot requires Android 8.0 (API 26) or newer.</string>
+    <string name="err_tether_privileged">Direct SoftAP internet tethering requires system permission TETHER_PRIVILEGED. Opening Android Hotspot Settings instead.</string>
+</resources>

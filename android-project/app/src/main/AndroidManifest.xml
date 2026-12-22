@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Hardware feature declaration: Wi-Fi required for hotspot functionality -->
+    <uses-feature
+        android:name="android.hardware.wifi"
+        android:required="true" />
+    <uses-feature
+        android:name="android.hardware.location.gps"
+        android:required="false" />
+
+    <!-- Standard network state monitoring (normal protection level) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Foreground Service (API 28+ & API 34+ typed connected_device service) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+
+    <!-- Notifications (Runtime permission on Android 13 / API 33+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Android 13+ (API 33+) LocalOnlyHotspot permission without requiring GPS location -->
+    <uses-permission
+        android:name="android.permission.NEARBY_WIFI_DEVICES"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="tiramisu" />
+
+    <!-- Android 6–12 (API 23–32) Location required by OS for LocalOnlyHotspot & Wi-Fi state -->
+    <uses-permission
+        android:name="android.permission.ACCESS_FINE_LOCATION"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.ACCESS_COARSE_LOCATION"
+        android:maxSdkVersion="32" />
+
+    <!--
+        NOTE ON PRIVILEGED / SYSTEM PERMISSIONS (NOT DECLARED AS NORMAL RUNTIME):
+        1. android.permission.TETHER_PRIVILEGED is signature|privileged.
+           Regular Play Store / sideloaded apps CANNOT obtain it.
+        2. android.permission.OVERRIDE_WIFI_CONFIG is signature|privileged.
+        3. android.permission.WRITE_SETTINGS requires special app access granted by the
+           user via Settings.ACTION_MANAGE_WRITE_SETTINGS, and even with it, Android 8+
+           restricts direct SoftAP SSID/password writes on third-party apps.
+
+        NetBridge explicitly falls back to official LocalOnlyHotspot (API 26+) and
+        system tethering settings intents (ACTION_TETHER_SETTINGS) when privileged
+        APIs are not granted.
+    -->
+    <uses-permission
+        android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+
+    <application
+        android:name=".NetBridgeApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.NetBridge"
+        tools:targetApi="35">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:configChanges="locale|layoutDirection|uiMode|screenSize|orientation"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Real Foreground Service managing LocalOnlyHotspot, monitoring & TrafficStats -->
+        <service
+            android:name=".service.HotspotForegroundService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
+    </application>
+</manifest>

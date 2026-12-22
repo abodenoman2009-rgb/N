@@ -1,0 +1,6 @@
+{
+  "name": "NetBridge — Android Wi-Fi Hotspot Sharing Project",
+  "description": "Complete production-oriented Android Studio Kotlin/Compose project for NetBridge Wi-Fi internet sharing, with architecture workbench, code explorer, permissions compatibility matrix, and ZIP download.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

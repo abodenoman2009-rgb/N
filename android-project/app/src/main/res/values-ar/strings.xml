@@ -1,0 +1,90 @@
+<resources>
+    <string name="app_name">NetBridge</string>
+
+    <!-- التنقل -->
+    <string name="nav_dashboard">لوحة التحكم</string>
+    <string name="nav_devices">الأجهزة</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- لوحة التحكم -->
+    <string name="status_idle">متوقف</string>
+    <string name="status_starting">جارٍ تشغيل نقطة الاتصال…</string>
+    <string name="status_active_local">نقطة الاتصال المحلية نشطة</string>
+    <string name="status_active_system">تم اكتشاف نقطة اتصال النظام</string>
+    <string name="status_stopping">جارٍ الإيقاف…</string>
+    <string name="status_error">خطأ في نقطة الاتصال</string>
+
+    <string name="action_start_hotspot">تشغيل نقطة الاتصال المحلية</string>
+    <string name="action_stop_hotspot">إيقاف نقطة الاتصال</string>
+    <string name="action_open_tether_settings">فتح إعدادات نقطة اتصال النظام</string>
+    <string name="action_grant_permissions">منح الأذونات</string>
+    <string name="action_refresh">تحديث</string>
+    <string name="action_copy">نسخ</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_show_password">إظهار كلمة المرور</string>
+    <string name="action_hide_password">إخفاء كلمة المرور</string>
+
+    <string name="label_ssid">اسم الشبكة (SSID)</string>
+    <string name="label_password">كلمة المرور</string>
+    <string name="label_connected_devices">الأجهزة المتصلة</string>
+    <string name="label_download_speed">سرعة التنزيل</string>
+    <string name="label_upload_speed">سرعة الرفع</string>
+    <string name="label_total_downloaded">إجمالي التنزيل</string>
+    <string name="label_total_uploaded">إجمالي الرفع</string>
+    <string name="label_uptime">مدة التشغيل</string>
+    <string name="label_upstream_status">حالة الإنترنت الأساسي</string>
+    <string name="label_not_available">غير متاح</string>
+    <string name="label_not_measured">غير قابل للقياس</string>
+    <string name="label_wifi_only_note">تنشئ ميزة LocalOnlyHotspot شبكة محلية بين الأجهزة بدون تمرير بيانات الشريحة. لمشاركة إنترنت الشريحة الكامل عبر التطبيقات غير النظامية، استخدم خيار فتح إعدادات نقطة اتصال النظام.</string>
+
+    <!-- حالات الإنترنت -->
+    <string name="upstream_validated">متصل بالإنترنت (موثق)</string>
+    <string name="upstream_cellular">بيانات الجوال متصلة</string>
+    <string name="upstream_wifi">شبكة Wi-Fi متصلة</string>
+    <string name="upstream_offline">لا يوجد اتصال بالإنترنت</string>
+    <string name="upstream_recovering">جارٍ إعادة الاتصال…</string>
+
+    <!-- شاشة الأجهزة -->
+    <string name="devices_title">الأجهزة المتصلة</string>
+    <string name="devices_history_title">سجل الجلسات (Room)</string>
+    <string name="devices_empty_title">لم يتم اكتشاف أجهزة متصلة</string>
+    <string name="devices_empty_body">يقيد نظام Android 10+ (API 29+) الوصول إلى الملف /proc/net/arp للتطبيقات العادية عبر SELinux. يتم عرض الأجهزة فقط عند توفرها عبر واجهات TetheringEventCallback الرسمية أو واجهات النواة المقروءة، بدون أي بيانات وهمية.</string>
+    <string name="devices_access_control_note">يتطلب حظر أو فصل أجهزة محددة إذن النظام الموقّع (TETHER_PRIVILEGED) أو صلاحيات الجذر (Root).</string>
+    <string name="device_ip">عنوان IP</string>
+    <string name="device_mac">عنوان MAC</string>
+    <string name="device_duration">المدة</string>
+    <string name="device_usage">استهلاك البيانات</string>
+    <string name="device_status_active">متصل</string>
+    <string name="device_status_seen">شوهد سابقاً</string>
+
+    <!-- الإعدادات والتوافق -->
+    <string name="settings_title">إعدادات الشبكة والتطبيق</string>
+    <string name="settings_mode_title">وضع نقطة الاتصال</string>
+    <string name="settings_mode_local">LocalOnlyHotspot (واجهة Android الرسمية، API 26+)</string>
+    <string name="settings_mode_system">التحويل لإعدادات نقطة اتصال النظام (مشاركة الإنترنت الكامل)</string>
+    <string name="settings_appearance">المظهر</string>
+    <string name="settings_theme_system">حسب النظام</string>
+    <string name="settings_theme_light">المظهر الفاتح</string>
+    <string name="settings_theme_dark">المظهر الداكن</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_lang_en">English</string>
+    <string name="settings_lang_ar">العربية</string>
+    <string name="settings_auto_recovery">مراقبة استعادة الإنترنت تلقائياً</string>
+    <string name="settings_permissions_title">الأذونات وتوافق الإصدارات</string>
+    <string name="settings_device_sdk">مستوى Android SDK</string>
+
+    <!-- إشعار الخدمة الأمامية -->
+    <string name="notif_channel_name">مراقبة نقطة اتصال NetBridge</string>
+    <string name="notif_channel_desc">يعرض حالة نقطة اتصال Wi-Fi النشطة واستهلاك TrafficStats الحقيقي.</string>
+    <string name="notif_title_active">نقطة اتصال NetBridge نشطة</string>
+    <string name="notif_body_format">الشبكة: %1$s · %2$s تنزيل / %3$s رفع</string>
+
+    <!-- التحقق والأخطاء -->
+    <string name="err_ssid_empty">لا يمكن ترك اسم الشبكة فارغاً.</string>
+    <string name="err_ssid_too_long">يجب ألا يتجاوز اسم الشبكة 32 بايت (معيار IEEE 802.11).</string>
+    <string name="err_pass_length">يجب أن تتراوح كلمة مرور WPA2 بين 8 و63 حرفاً (ASCII).</string>
+    <string name="err_location_required">يتطلب Android إذن الموقع أو الأجهزة القريبة لتشغيل نقطة الاتصال.</string>
+    <string name="err_api_too_low">تتطلب ميزة LocalOnlyHotspot نظام Android 8.0 (API 26) أو أحدث.</string>
+    <string name="err_tether_privileged">يتطلب التحكم المباشر في مشاركة بيانات الشريحة إذن النظام TETHER_PRIVILEGED. سيتم فتح إعدادات النظام بدلاً من ذلك.</string>
+</resources>

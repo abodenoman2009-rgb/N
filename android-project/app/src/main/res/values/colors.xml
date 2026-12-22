@@ -1,0 +1,5 @@
+<resources>
+    <color name="netbridge_primary">#0284C7</color>
+    <color name="netbridge_surface_dark">#0B1120</color>
+    <color name="netbridge_surface_light">#F8FAFC</color>
+</resources>

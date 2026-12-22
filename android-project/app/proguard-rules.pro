@@ -1,0 +1,3 @@
+-keepattributes *Annotation*
+-keep class com.netbridge.data.local.** { *; }
+-dontwarn androidx.room.**
